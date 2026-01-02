@@ -130,6 +130,7 @@ class WeaponDetectionApp(ctk.CTk):
         self.entry_to = ctk.CTkEntry(self.twilio_frame, placeholder_text="To Phone (+1...)")
         self.entry_to.pack(pady=5)
         ctk.CTkButton(self.twilio_frame, text="Save Config", command=self.save_twilio, height=25).pack(pady=5)
+        ctk.CTkButton(self.twilio_frame, text="Test SMS", command=self.test_sms, height=25).pack(pady=5)
 
         self.status_label = ctk.CTkLabel(self.sidebar, text="Status: Ready", text_color="gray")
         self.status_label.grid(row=11, column=0, padx=20, pady=20)
@@ -226,6 +227,14 @@ class WeaponDetectionApp(ctk.CTk):
             self.status_label.configure(text="Twilio Connected", text_color="green")
         else:
             self.status_label.configure(text="Twilio Failed", text_color="red")
+
+    def test_sms(self):
+        if self.alerter.sms_enabled:
+            # Send a test SMS with sample data
+            self.alerter._send_twilio("Gun_(Simulated)", 0.92)
+            self.status_label.configure(text="Test SMS Sent", text_color="blue")
+        else:
+            self.status_label.configure(text="SMS Disabled", text_color="red")
 
     def play_alarm(self):
         if self.audio_enabled and not self.escalated:
