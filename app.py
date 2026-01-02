@@ -86,7 +86,7 @@ class WeaponDetectionApp(ctk.CTk):
         
         ctk.CTkLabel(self.model_frame, text="Model Config").pack(pady=2)
         
-        self.model_option = ctk.CTkOptionMenu(self.model_frame, values=["YOLOv8 Nano", "YOLOv8 Medium"], command=self.change_model)
+        self.model_option = ctk.CTkOptionMenu(self.model_frame, values=["YOLOv8 Nano", "YOLOv8 Medium", "YOLOv8 Large", "YOLOv8 XLarge"], command=self.change_model)
         self.model_option.set("YOLOv8 Medium")
         self.model_option.pack(pady=5)
         
@@ -149,7 +149,9 @@ class WeaponDetectionApp(ctk.CTk):
     def change_model(self, choice):
         model_map = {
             "YOLOv8 Nano": "yolov8n.pt",
-            "YOLOv8 Medium": "yolov8m.pt"
+            "YOLOv8 Medium": "yolov8m.pt",
+            "YOLOv8 Large": "yolov8l.pt",
+            "YOLOv8 XLarge": "yolov8x.pt"
         }
         path = model_map.get(choice, "yolov8m.pt")
         # Run in thread to avoid freezing UI
