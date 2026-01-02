@@ -2,7 +2,7 @@ from ultralytics import YOLO
 import cv2
 import numpy as np
 from shapely.geometry import Polygon, Point
-import mediapipe.solutions as mp_solutions
+import mediapipe as mp
 
 class WeaponDetector:
     def __init__(self, model_path='yolov8m.pt', confidence_threshold=0.5):
@@ -11,7 +11,7 @@ class WeaponDetector:
         self.imgsz = 640 # Default inference size
         
         # MediaPipe Pose
-        self.mp_pose = mp_solutions.pose
+        self.mp_pose = mp.solutions.pose
         self.pose = self.mp_pose.Pose(min_detection_confidence=0.5, min_tracking_confidence=0.5)
         
         # COCO IDs: 
