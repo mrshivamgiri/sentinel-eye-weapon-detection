@@ -29,8 +29,9 @@ class AlertManager:
 
     def trigger_alert(self, frame, detection_label, detections):
         current_time = time.time()
-        if current_time - self.last_alert_time < self.alert_cooldown:
-            return False
+        # Removed cooldown to allow multiple alerts
+        # if current_time - self.last_alert_time < self.alert_cooldown:
+        #     return False
 
         self.last_alert_time = current_time
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
