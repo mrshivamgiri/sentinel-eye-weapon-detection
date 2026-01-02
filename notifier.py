@@ -51,14 +51,17 @@ class AlertManager:
 
         # Send SMS/WhatsApp (Threaded to not block UI)
         if self.sms_enabled:
-            Thread(target=self._send_twilio, args=(detection_label,)).start()
+            max_conf = max(det['confidence'] for det in detections) if detections else 0
+            Thread(target=self._send_twilio, args=(detection_label, max_conf)).start()
             
         return True
 
-    def _send_twilio(self, label):
+    def _send_twilio(self, label, confidence):
         try:
+            current_time = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+            message_body = f"SECURITY ALERT: {label} detected at Hall 1, Camera 1. Time: {current_time}. Accuracy: {confidence:.2f}"
             message = self.client.messages.create(
-                body=f"SECURITY ALERT: {label} detected!",
+                body=message_body,
                 from_=self.from_number,
                 to=self.to_number
             )
