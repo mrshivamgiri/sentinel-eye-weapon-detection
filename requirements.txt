@@ -5,3 +5,4 @@ twilio
 pillow
 numpy
 shapely
+python-dotenv

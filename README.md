@@ -27,14 +27,28 @@ Sentinel Eye is a high-performance, real-time weapon detection software designed
     ```
     *Note: Ensure you have a working webcam connected.*
 
-2.  **Run the Software**:
+2.  **Configure Environment Variables**:
+    Copy `.env.example` to `.env` and fill in your Twilio credentials:
+    ```bash
+    cp .env.example .env
+    ```
+    Edit `.env` with your actual values:
+    ```
+    TWILIO_ACCOUNT_SID=AC_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    TWILIO_AUTH_TOKEN=your_auth_token_here
+    TWILIO_PHONE_NUMBER=+1234567890
+    PERSONAL_PHONE=+0987654321
+    ```
+
+3.  **Run the Software**:
     ```bash
     python app.py
     ```
 
 ## Configuration
+- **Environment Variables**: Set up your Twilio credentials in `.env` file (see Installation step 2).
 - **Twilio (SMS)**: 
-    - Enter your Account SID, Auth Token, and Target Phone Number in the sidebar configuration panel.
+    - Alternatively, enter your Account SID, Auth Token, and Target Phone Number in the sidebar configuration panel.
     - Click "Save Config" to enable SMS alerts.
 - **Audio**: Toggle the "Audio Alarm" switch in the sidebar.
 - **Sensitivity**: Use the slider to filter out false positives.

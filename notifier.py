@@ -4,6 +4,10 @@ from twilio.rest import Client
 import cv2
 from datetime import datetime
 from threading import Thread
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 class AlertManager:
     def __init__(self, sms_sid=None, sms_auth=None, sms_from=None, sms_to=None):
@@ -13,11 +17,11 @@ class AlertManager:
         self.whatsapp_enabled = False
         self.save_enabled = True
         
-        # Twilio Config (Placeholders)
-        self.account_sid = sms_sid or "AC_YOUR_ACCOUNT_SID"
-        self.auth_token = sms_auth or "YOUR_AUTH_TOKEN"
-        self.from_number = sms_from or "+1234567890"
-        self.to_number = sms_to or "+0987654321"
+        # Twilio Config from environment variables
+        self.account_sid = sms_sid or os.getenv('TWILIO_ACCOUNT_SID', 'AC_YOUR_ACCOUNT_SID')
+        self.auth_token = sms_auth or os.getenv('TWILIO_AUTH_TOKEN', 'YOUR_AUTH_TOKEN')
+        self.from_number = sms_from or os.getenv('TWILIO_PHONE_NUMBER', '+1234567890')
+        self.to_number = sms_to or os.getenv('PERSONAL_PHONE', '+0987654321')
         
         try:
             if self.account_sid != "AC_YOUR_ACCOUNT_SID":
