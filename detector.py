@@ -2,17 +2,12 @@ from ultralytics import YOLO
 import cv2
 import numpy as np
 from shapely.geometry import Polygon, Point
-import mediapipe as mp
 
 class WeaponDetector:
     def __init__(self, model_path='yolov8m.pt', confidence_threshold=0.5):
         self.model = YOLO(model_path)
         self.confidence_threshold = confidence_threshold
         self.imgsz = 640 # Default inference size
-        
-        # MediaPipe Pose
-        self.mp_pose = mp.solutions.pose
-        self.pose = self.mp_pose.Pose(min_detection_confidence=0.5, min_tracking_confidence=0.5)
         
         # COCO IDs: 
         # 0=Person
@@ -123,26 +118,16 @@ class WeaponDetector:
                         'box': (x1, y1, x2, y2)
                     })
 
-        # Fall Detection
+        # Fall Detection (Simple box ratio check)
         for x1, y1, x2, y2 in persons:
-            person_crop = frame[y1:y2, x1:x2]
-            if person_crop.size == 0:
-                continue
-            # Run pose detection
-            results_pose = self.pose.process(cv2.cvtColor(person_crop, cv2.COLOR_BGR2RGB))
-            if results_pose.pose_landmarks:
-                landmarks = results_pose.pose_landmarks.landmark
-                # Check if fallen: nose and ankles close in y-axis
-                nose_y = landmarks[self.mp_pose.PoseLandmark.NOSE].y
-                left_ankle_y = landmarks[self.mp_pose.PoseLandmark.LEFT_ANKLE].y
-                right_ankle_y = landmarks[self.mp_pose.PoseLandmark.RIGHT_ANKLE].y
-                avg_ankle_y = (left_ankle_y + right_ankle_y) / 2
-                if abs(nose_y - avg_ankle_y) < 0.2:  # Person is likely lying down
-                    raw_weapons.append({
-                        'label': 'Fallen Person',
-                        'confidence': 0.9,
-                        'box': (x1, y1, x2, y2)
-                    })
+            width = x2 - x1
+            height = y2 - y1
+            if height < width * 0.6:  # Person appears to be lying down
+                raw_weapons.append({
+                    'label': 'Fallen Person',
+                    'confidence': 0.8,
+                    'box': (x1, y1, x2, y2)
+                })
 
         # 2. Smart Privacy Shield (Blur ONLY Unarmed Persons)
         if self.privacy_mode:

@@ -5,4 +5,3 @@ twilio
 pillow
 numpy
 shapely
-mediapipe
