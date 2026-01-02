@@ -14,10 +14,10 @@ class AlertManager:
         self.save_enabled = True
         
         # Twilio Config (Placeholders)
-        self.account_sid = sms_sid or "AC3117caa382b9b01635a8a33a898f5da0"
-        self.auth_token = sms_auth or "e13727b9c9e9728c9c32981140b974a8"
-        self.from_number = sms_from or "+12344077699"
-        self.to_number = sms_to or "+919334733191"
+        self.account_sid = sms_sid or "AC_YOUR_ACCOUNT_SID"
+        self.auth_token = sms_auth or "YOUR_AUTH_TOKEN"
+        self.from_number = sms_from or "+1234567890"
+        self.to_number = sms_to or "+0987654321"
         
         try:
             if self.account_sid != "AC_YOUR_ACCOUNT_SID":

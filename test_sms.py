@@ -4,7 +4,7 @@ from notifier import AlertManager
 alerter = AlertManager()
 
 # Set Twilio config (replace 'AC_YOUR_ACCOUNT_SID' with actual SID if available)
-alerter.set_twilio_config("AC3117caa382b9b01635a8a33a898f5da0", "e13727b9c9e9728c9c32981140b974a8", "+12344077699", "+919334733191")
+alerter.set_twilio_config("AC_YOUR_ACCOUNT_SID", "YOUR_AUTH_TOKEN", "+1234567890", "+0987654321")
 
 # Send test SMS
 if alerter.sms_enabled:
